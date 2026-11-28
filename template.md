@@ -535,7 +535,7 @@ Every new or open issue title must begin with one canonical uppercase bracketed 
 
 ### Issue Metadata, Master Epics, And Pull Requests
 
-1. **Labels & Milestones**: Assign priority (`priority: p0`–`p3` or `P0`–`P3`), difficulty (`difficulty: low|medium|high` or `难度: 低|中|高`), `area:*` (`epic` for master epics), target release milestone, and 1 primary assignee (`1–2` concurrent active issues/teammate; no rigid deadlines).
+1. **Labels & Milestones**: Use canonical English-only labels: type (`bug`, `enhancement`, `documentation`, `refactor`, `epic`), priority (`priority: p0`–`priority: p3`), difficulty (`difficulty: low|medium|high`), optional status (`status: in-progress`, `status: blocked`), and lowercase project-specific `area:*` labels (`area: combat`, `area: ai`, `area: perf`, `area: ui`, `area: tests`, `area: infra`, etc.), plus target release milestone and 1 primary assignee (`1–2` concurrent active issues/teammate; no rigid deadlines). Never create duplicate or localized label variants (`priority:p0`, `P0: 紧急`, `难度: 高`, `type: feature`).
 2. **Master Epics**: Declare `Current Version`, `Target Release Version`, `Phased Execution Plan` (`Phase 1..N`), child issue links/dependencies, periodic progress comments citing commit SHAs, and release acceptance criteria.
 3. **Pull Requests (`.github/pull_request_template.md`)**: Include bilingual headings (`## Summary / 变更摘要`, `## Linked Issues / 关联议题`, `## Verification Evidence / 验证结果`, `## Checklist / 提交前检查`), passing CI, and peer review on shared core/netplay/server changes.
 4. **GitHub Discussions, Projects, And Wikis**:

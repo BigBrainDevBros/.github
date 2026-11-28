@@ -99,7 +99,7 @@ Before saving, committing, or pushing changes, every agent must verify:
 8. [ ] **No Emojis**: Are all documentation files, release notes, and `.github/` templates completely free of emojis?
 9. [ ] **No Unapproved Releases**: Are all publishing/release actions held until specifically requested by the user?
 10. [ ] **Version Parity**: On release-tracked repositories, do `manifest.json`, `package.json`, `.user.js` `@version`, in-app version constants, `changelog.md`, and the target SemVer tag match (and are non-release repos kept free of unnecessary tags/releases)?
-11. [ ] **Issue Standard Compliance**: Do new/open issues use a canonical `[PREFIX]` title, priority/difficulty/area labels, target milestone, assignee, and measurable acceptance criteria?
+11. [ ] **Issue Standard Compliance**: Do new/open issues use a canonical `[PREFIX]` title, canonical English labels (`priority: p0`–`p3`, `difficulty: low|medium|high`, `area:*` / `epic`), target milestone, assignee, and measurable acceptance criteria?
 12. [ ] **Bilingual Parity**: When `readme.zh-cn.md` or bilingual Wiki pages exist, do they cross-link their English counterparts and match the current version badge (while issues, PRs, and Discussions may use either English or Simplified Chinese)?
 13. [ ] **Projects And Wiki Alignment**: Are open roadmap issues linked to their repository's GitHub Project with Phase/Milestone metadata and automated status workflows enabled, and are `docs/wiki/` mirrors synchronized with GitHub Wiki without emojis or binary links?
 
