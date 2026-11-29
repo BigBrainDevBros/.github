@@ -8,4 +8,5 @@ All notable changes to BigBrainDevBros organization policies, templates, and sha
 
 ### Changed
 
+- Standardized canonical English-only GitHub issue label taxonomy (`priority: p0`–`priority: p3`, `difficulty: low|medium|high`, `area:*`, `status:*`) across `check.md` and `template.md`, disallowing duplicate or localized label variants.
 - Scoped formal SemVer tagging and GitHub Release requirements by repository type in `check.md` and `template.md`, keeping continuous `main` updates for profile, hub, tap, educational, and archived repositories.
