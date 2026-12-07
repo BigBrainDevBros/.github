@@ -17,11 +17,11 @@
 
 The chart covers the three games below and this community repository. The [public activity snapshot](https://github.com/AMFI-Disable/AMFI-Disable#github-star-history--activity) lists the total for the organisation.
 
-<a href="https://www.star-history.com/?type=date&repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage">
+<a href="https://www.star-history.com/?type=date&repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&theme=dark&legend=top-left" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&legend=top-left" />
-    <img alt="BigBrainDevBros Combined Star History Chart" src="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&legend=top-left" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&theme=dark&legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&legend=top-left" />
+    <img alt="BigBrainDevBros Combined Star History Chart" src="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&legend=top-left" />
   </picture>
 </a>
 
@@ -33,6 +33,7 @@ The chart covers the three games below and this community repository. The [publi
 
 ### Featured Organization Projects
 
+- **[CatNest](https://github.com/BigBrainDevBros/CatNest)**: Pixel desktop pet cat for macOS built purely with Swift and AppKit.
 - **[FaceOff](https://github.com/BigBrainDevBros/FaceOff)** · [Play Online](https://bigbraindevbros.github.io/FaceOff/): First-to-nine arena duels with four maps and timed position reveals.
 - **[RenYing](https://github.com/BigBrainDevBros/RenYing)** · [Play Online](https://bigbraindevbros.github.io/RenYing/): Ink-wash martial-arts fighting game in the browser with 20 distinct heroes, serverless WebRTC P2P rollback netplay, and an optional Cloudflare Worker backend.
 - **[VANTAGE](https://github.com/BigBrainDevBros/VANTAGE)** · [Play Online](https://bigbraindevbros.github.io/VANTAGE/) · HilbertQiu’s standalone procedural city shooter with solo bot matches and multiplayer.

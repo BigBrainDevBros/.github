@@ -17,11 +17,11 @@
 
 图表涵盖下方的三个游戏仓库和本社区仓库。[公开数据快照](https://github.com/AMFI-Disable/AMFI-Disable#github-star-history--activity)列出整个组织的星标总数。
 
-<a href="https://www.star-history.com/?type=date&repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage">
+<a href="https://www.star-history.com/?type=date&repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&theme=dark&legend=top-left" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&legend=top-left" />
-    <img alt="三个游戏仓库与社区仓库的星标历史" src="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&legend=top-left" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&theme=dark&legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&legend=top-left" />
+    <img alt="四个核心仓库与社区仓库的星标历史" src="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&legend=top-left" />
   </picture>
 </a>
 
@@ -33,6 +33,7 @@
 
 ### 核心组织项目
 
+- **[CatNest](https://github.com/BigBrainDevBros/CatNest)**：纯 Swift + AppKit 打造的 macOS 像素桌面宠物猫。
 - **[FaceOff](https://github.com/BigBrainDevBros/FaceOff)** · [在线游玩](https://bigbraindevbros.github.io/FaceOff/)：九胜制第一人称浏览器竞技场对战，支持四张地图、四档 AI 难度与联机房间。
 - **[RenYing（刃影）](https://github.com/BigBrainDevBros/RenYing)** · [在线游玩](https://bigbraindevbros.github.io/RenYing/)：水墨武侠浏览器格斗游戏，拥有 20 位特色侠客、无服务器 WebRTC P2P 回滚联机与可选 Cloudflare Worker 云端存档。
 - **[VANTAGE](https://github.com/BigBrainDevBros/VANTAGE)** · [在线游玩](https://bigbraindevbros.github.io/VANTAGE/)：由 HilbertQiu 主导的程序化城市 3D 射击游戏，支持百人 AI 对局与 1v1 / 合作联机。
