@@ -6,6 +6,10 @@ All notable changes to BigBrainDevBros organization policies, templates, and sha
 
 ## [Unreleased]
 
+### Added
+
+- Featured **CatNest** in the organization profile (`profile/readme.md`, `profile/readme.zh-cn.md`) and included `BigBrainDevBros/CatNest` in the combined Star History chart.
+
 ### Changed
 
 - Standardized canonical English-only GitHub issue label taxonomy (`priority: p0`–`priority: p3`, `difficulty: low|medium|high`, `area:*`, `status:*`) across `check.md` and `template.md`, disallowing duplicate or localized label variants.
