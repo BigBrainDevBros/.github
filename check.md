@@ -1,6 +1,6 @@
 # Policy Compliance And Workspace Guidelines
 
-This document serves as the mandatory pre-flight checklist and operational policy manual for all AI agents working across projects in this workspace (`/Users/even/Desktop/Projects`). Every agent must review and adhere to these guidelines before authoring code, modifying documentation, generating commits, or executing Git commands.
+This document serves as the mandatory pre-flight checklist and operational policy manual for all AI agents and contributors working across **AMFI-Disable** and **BigBrainDevBros** repositories. Every agent must review and adhere to these guidelines (paired with [template.md](template.md) for blueprints and formatting) before authoring code, modifying documentation, generating commits, or executing Git commands.
 
 ---
 
@@ -21,7 +21,7 @@ GitHub monitors and suspends accounts for violations of their Acceptable Use Pol
 
 ### 3. macOS Gatekeeper And Unnotarized Open-Source Binaries
 
-- **Permissible Gatekeeper Clearance Instructions**: Because open-source macOS software built without a paid Apple Developer ID certificate ($99/year) is quarantined by default, documentation and README files may provide Gatekeeper clearance commands (e.g. `xattr -cr /Applications/<App>.app` or `sudo xattr -r -c /Applications/<App>.app`).
+- **Permissible Gatekeeper Clearance Instructions**: Because open-source macOS software built without a paid Apple Developer ID certificate ($99/year) is quarantined by default, documentation and README files may provide Gatekeeper clearance commands (e.g., `xattr -dr com.apple.quarantine /Applications/<App>.app` or `xattr -cr /Applications/<App>.app`).
 - **Mandatory Security Context And Verification**: All Gatekeeper clearance instructions must:
   1. Clearly state that the security prompt occurs because the release is an unnotarized open-source build.
   2. Instruct the user to verify the cryptographic SHA-256 checksum against GitHub Releases first.
@@ -35,25 +35,24 @@ GitHub monitors and suspends accounts for violations of their Acceptable Use Pol
 
 ---
 
----
-
 ## Workspace Standards And Project Conventions
 
 In addition to GitHub's platform policies, all agents working in this project environment must strictly adhere to the following workspace rules:
 
 ### 1. Git Identity And Remote URLs
 
-- **Author Name**: Must always be set to `AMFI-Disable` (case-sensitive).
-- **Author Email**: Must always be `evengao6688@gmail.com`.
-- **Remote URLs**: Must strictly use `https://github.com/AMFI-Disable/<Repo>.git` (never lowercase `amfi-disable`).
+- **Author Name**: Personal commits must be set to `AMFI-Disable` (case-sensitive).
+- **Author Email**: Personal commits must use `evengao6688@gmail.com`.
+- **Shared Attribution**: On `BigBrainDevBros` repositories, preserve teammate authorship and `Co-authored-by` trailers; never force-push or rewrite `main`.
+- **Remote URLs**: Must strictly use exact-case `https://github.com/AMFI-Disable/<Repo>.git` or `https://github.com/BigBrainDevBros/<Repo>.git` (never lowercase owner names).
 
 ### 2. Commit Message Structure
 
 - All commit messages must follow the rigid structure: `xxx: xxx xxx xxx`
 - **Format Breakdown**:
-  1. A short type prefix (e.g. `feat:`, `fix:`, `ci:`, `docs:`, `chore:`, `refactor:`, `test:`).
+  1. A short type prefix (`feat:`, `fix:`, `docs:`, `ci:`, `chore:`, `refactor:`, `test:`, `perf:`, `style:`).
   2. Exactly one space after the colon.
-  3. **Exactly three lowercase words**.
+  3. **Exactly three lowercase words** (`^[a-z]+: [a-z0-9]+ [a-z0-9]+ [a-z0-9]+$`), with optional `Refs #N` / `Closes #N` footer on a new line.
 - **Examples**:
   - `feat: add search filter`
   - `fix: resolve bundled script`
@@ -62,7 +61,7 @@ In addition to GitHub's platform policies, all agents working in this project en
 
 ### 3. File And Directory Naming
 
-- All files and folders committed to Git repositories must use lowercase naming (e.g. `check.md`, `ci.yml`, `sources/models/clitoolmanager.swift`).
+- All files and folders committed to Git repositories must use lowercase naming (e.g., `check.md`, `ci.yml`, `sources/models/clitoolmanager.swift`), except explicitly permitted exceptions (`CNAME`, `AGENTS.md`, SwiftPM `Package.swift`, `TornTools`, and legacy `Sources/CatNest/`).
 
 ### 4. Document Header Title Formatting And No-Emoji Policy
 
@@ -77,7 +76,7 @@ In addition to GitHub's platform policies, all agents working in this project en
 
 ### 6. Repository-Specific Exceptions
 
-- **`Extensions/TornTools`**: Does **not** follow `check.md` or `template.md`. It strictly adheres to upstream creator conventions (`Mephiles/torntools_extension`):
+- **`TornTools`**: Does **not** follow `check.md` or `template.md`. It strictly adheres to upstream creator conventions (`Mephiles/torntools_extension`):
   - **Framework & Language**: WXT with TypeScript.
   - **Formatting & Linting**: Oxfmt / Oxlint with 4-space tab indentation.
   - **Architecture**: Modular feature classes extending `Feature` under `src/common/features/`, settings registered in `default-database.ts`, and managed via `script-manager.ts`.
@@ -91,8 +90,8 @@ Before saving, committing, or pushing changes, every agent must verify:
 
 1. [ ] **No Direct Binary Links**: Are all README and Markdown files free of direct executable/binary links?
 2. [ ] **Dual-Use Clarity**: Does security/system tooling have appropriate educational or administrative disclaimers?
-3. [ ] **Git Author Identity**: Is `git config user.name` set to `AMFI-Disable` and email to `evengao6688@gmail.com`?
-4. [ ] **Remote Repository Casing**: Does `git remote -v` point to `https://github.com/AMFI-Disable/...`?
+3. [ ] **Git Author & Attribution**: For personal commits, is `git config user.name` set to `AMFI-Disable` and email to `evengao6688@gmail.com`, while preserving teammate authorship on shared repos?
+4. [ ] **Remote Repository Casing**: Does `git remote -v` use exact-case `https://github.com/AMFI-Disable/...` or `https://github.com/BigBrainDevBros/...`?
 5. [ ] **Strict Commit Message**: Does the commit message match `xxx: xxx xxx xxx` (prefix + exactly 3 lowercase words)?
 6. [ ] **Lowercase File Paths**: Are all created or modified files and directories lowercase?
 7. [ ] **Title Case Headers**: Are all headers formatted with Capitalized Words in human phrasing?

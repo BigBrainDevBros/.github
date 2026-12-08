@@ -7,23 +7,9 @@
 ![Organization](https://img.shields.io/badge/GitHub-BigBrainDevBros-58a6ff?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-[English](readme.md) · [规范模板](../template.md) · [合规清单](../check.md) · [协作指南](../contributing.zh-cn.md) · [安全策略](../security.md)
+[English](readme.md) · [合规清单](../check.md) · [规范模板](../template.md) · [协作指南](../contributing.zh-cn.md) · [安全策略](../security.md) · [行为准则](../code_of_conduct.md)
 
 </div>
-
----
-
-## 星标历史
-
-图表涵盖下方的三个游戏仓库和本社区仓库。[公开数据快照](https://github.com/AMFI-Disable/AMFI-Disable#github-star-history--activity)列出整个组织的星标总数。
-
-<a href="https://www.star-history.com/?type=date&repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&theme=dark&legend=top-left" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&legend=top-left" />
-    <img alt="四个核心仓库与社区仓库的星标历史" src="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&legend=top-left" />
-  </picture>
-</a>
 
 ---
 
@@ -33,14 +19,34 @@
 
 ### 核心组织项目
 
-- **[CatNest](https://github.com/BigBrainDevBros/CatNest)**：纯 Swift + AppKit 打造的 macOS 像素桌面宠物猫。
-- **[FaceOff](https://github.com/BigBrainDevBros/FaceOff)** · [在线游玩](https://bigbraindevbros.github.io/FaceOff/)：九胜制第一人称浏览器竞技场对战，支持四张地图、四档 AI 难度与联机房间。
-- **[RenYing（刃影）](https://github.com/BigBrainDevBros/RenYing)** · [在线游玩](https://bigbraindevbros.github.io/RenYing/)：水墨武侠浏览器格斗游戏，拥有 20 位特色侠客、无服务器 WebRTC P2P 回滚联机与可选 Cloudflare Worker 云端存档。
-- **[VANTAGE](https://github.com/BigBrainDevBros/VANTAGE)** · [在线游玩](https://bigbraindevbros.github.io/VANTAGE/)：由 HilbertQiu 主导的程序化城市 3D 射击游戏，支持百人 AI 对局与 1v1 / 合作联机。
+| 项目 | 类别 | 体验 / 获取 | 亮点说明 |
+| :--- | :--- | :--- | :--- |
+| **[CatNest](https://github.com/BigBrainDevBros/CatNest)** | macOS 桌面应用 | [GitHub Releases](https://github.com/BigBrainDevBros/CatNest/releases) | 纯 Swift + AppKit 打造的像素桌面宠物猫与小狗伴侣，支持 Dock 与窗口互动 |
+| **[FaceOff](https://github.com/BigBrainDevBros/FaceOff)** | 浏览器射击游戏 | [在线游玩](https://bigbraindevbros.github.io/FaceOff/) | 九胜制 1v1、3v3、5v5 测试版与丧尸模式，5 张地图，支持中英文与触屏 |
+| **[RenYing（刃影）](https://github.com/BigBrainDevBros/RenYing)** | 浏览器格斗游戏 | [在线游玩](https://bigbraindevbros.github.io/RenYing/) | 水墨武侠格斗游戏，20 位特色侠客，无服务器 WebRTC P2P 回滚联机与可选云端存档 |
+| **[VANTAGE](https://github.com/BigBrainDevBros/VANTAGE)** | 浏览器 3D 射击 | [在线游玩](https://bigbraindevbros.github.io/VANTAGE/) | 由 HilbertQiu 主导的零构建程序化城市射击游戏，支持百人 AI 对局与联机 |
 
-### 工程与协作原则
+---
 
-- **本地优先与零遥测**：完整客户端数据掌控，无多余追踪膨胀。
-- **高性能与精良工艺**：充分利用原生平台与轻量 Web 构建。
-- **清晰工程规范**：自动化 CI、语义化版本控制（`MAJOR.MINOR.PATCH`），以及 [规范模板](../template.md) 与 [合规清单](../check.md) 约束。
-- **跨仓库协作**：团队成员可通过 [GitHub Discussions](https://github.com/orgs/BigBrainDevBros/discussions) 与跨仓库建议模板快速交流想法。
+## 开发规范与 AI 协作指引
+
+所有 **BigBrainDevBros** 与 **AMFI-Disable** 仓库的贡献者及 AI 编程助手均遵循本仓库托管的规范标准：
+
+- **[规范模板（`template.md`）](../template.md)**：文件命名、README 与视觉展示模板、语义化版本发布矩阵及双语规范。
+- **[合规清单（`check.md`）](../check.md)**：GitHub 安全策略、禁止二进制直链、Gatekeeper 说明与提交前检查清单。
+- **[协作指南](../contributing.zh-cn.md)**：仓库权限、三词提交格式（`type: word1 word2 word3`）与 PR 流程。
+- **[Agent 指引](../AGENTS.md)** · **[Copilot 指引](../.github/copilot-instructions.md)** · **[双语文档检查](../.github/workflows/bilingual-docs.yml)**：供 AI 助手与 CI 自动发现与校验。
+
+---
+
+## 星标历史
+
+图表涵盖上方四个核心仓库和本社区仓库。[公开数据快照](https://github.com/AMFI-Disable/AMFI-Disable#github-star-history--activity)列出整个组织的星标总数。
+
+<a href="https://www.star-history.com/?type=date&repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&theme=dark&legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&legend=top-left" />
+    <img alt="四个核心仓库与社区仓库的星标历史" src="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&legend=top-left" />
+  </picture>
+</a>

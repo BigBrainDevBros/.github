@@ -2,7 +2,7 @@
 
 # BigBrainDevBros
 
-**Local-First Software, Browser Games, Native Desktop Apps And Developer Tooling**
+**Local-First Software, Browser Games, Native Desktop Apps, And Developer Tooling**
 
 ![Organization](https://img.shields.io/badge/GitHub-BigBrainDevBros-58a6ff?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
@@ -13,9 +13,35 @@
 
 ---
 
+## About Us
+
+**BigBrainDevBros** is a collaborative engineering organization focused on building fast, local-first, zero-telemetry software across browser-native multiplayer games, native macOS utilities, extensions, and CLI tools.
+
+### Featured Organization Projects
+
+| Project | Category | Access | Highlights |
+| :--- | :--- | :--- | :--- |
+| **[CatNest](https://github.com/BigBrainDevBros/CatNest)** | macOS Desktop App | [GitHub Releases](https://github.com/BigBrainDevBros/CatNest/releases) | Pure Swift + AppKit pixel desktop pet cat and dog companion with Dock/window physics and local saves |
+| **[FaceOff](https://github.com/BigBrainDevBros/FaceOff)** | Browser FPS | [Play Online](https://bigbraindevbros.github.io/FaceOff/) | First-to-nine 1v1, 3v3, 5v5 Beta, and Zombie arena duels across 5 maps with EN/ZH UI and touch support |
+| **[RenYing](https://github.com/BigBrainDevBros/RenYing)** | Browser Fighting | [Play Online](https://bigbraindevbros.github.io/RenYing/) | Ink-wash martial-arts duel with 20 heroes, serverless WebRTC P2P rollback netplay, and optional Cloudflare Worker |
+| **[VANTAGE](https://github.com/BigBrainDevBros/VANTAGE)** | Browser 3D FPS | [Play Online](https://bigbraindevbros.github.io/VANTAGE/) | HilbertQiu's zero-build standalone procedural city shooter with up to 100 bots, 1v1, and co-op |
+
+---
+
+## Development Standards And Agent Guidelines
+
+All contributors and AI coding agents working across **BigBrainDevBros** and **AMFI-Disable** repositories follow the canonical standards hosted here:
+
+- **[Workspace Templates (`template.md`)](../template.md)**: Naming rules, README & visual showcase blueprints, SemVer release matrix, and bilingual standards.
+- **[Policy Guidelines (`check.md`)](../check.md)**: GitHub safety rules, no-binary-link policy, Gatekeeper rules, and pre-flight checklist.
+- **[Contributing Guide](../contributing.md)**: Access, commit format (`type: word1 word2 word3`), and PR workflow.
+- **[Agent Instructions](../AGENTS.md)** · **[Copilot Instructions](../.github/copilot-instructions.md)** · **[Bilingual Docs Workflow](../.github/workflows/bilingual-docs.yml)**: Automated discovery and CI checks for agents and contributors.
+
+---
+
 ## GitHub Star History
 
-The chart covers the three games below and this community repository. The [public activity snapshot](https://github.com/AMFI-Disable/AMFI-Disable#github-star-history--activity) lists the total for the organisation.
+The chart covers the four featured repositories above and this community repository. The [public activity snapshot](https://github.com/AMFI-Disable/AMFI-Disable#github-star-history--activity) lists the total for the organization.
 
 <a href="https://www.star-history.com/?type=date&repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage">
   <picture>
@@ -24,23 +50,3 @@ The chart covers the three games below and this community repository. The [publi
     <img alt="BigBrainDevBros Combined Star History Chart" src="https://api.star-history.com/chart?repos=bigbraindevbros%2F.github%2Cbigbraindevbros%2Fcatnest%2Cbigbraindevbros%2Ffaceoff%2Cbigbraindevbros%2Frenying%2Cbigbraindevbros%2Fvantage&type=date&legend=top-left" />
   </picture>
 </a>
-
----
-
-## About Us
-
-**BigBrainDevBros** is a collaborative engineering organization focused on building fast, local-first, zero-telemetry software across browser-native multiplayer games, native macOS utilities, extensions, and CLI tools.
-
-### Featured Organization Projects
-
-- **[CatNest](https://github.com/BigBrainDevBros/CatNest)**: Pixel desktop pet cat for macOS built purely with Swift and AppKit.
-- **[FaceOff](https://github.com/BigBrainDevBros/FaceOff)** · [Play Online](https://bigbraindevbros.github.io/FaceOff/): First-to-nine arena duels with four maps and timed position reveals.
-- **[RenYing](https://github.com/BigBrainDevBros/RenYing)** · [Play Online](https://bigbraindevbros.github.io/RenYing/): Ink-wash martial-arts fighting game in the browser with 20 distinct heroes, serverless WebRTC P2P rollback netplay, and an optional Cloudflare Worker backend.
-- **[VANTAGE](https://github.com/BigBrainDevBros/VANTAGE)** · [Play Online](https://bigbraindevbros.github.io/VANTAGE/) · HilbertQiu’s standalone procedural city shooter with solo bot matches and multiplayer.
-
-### Collaboration And Engineering Principles
-
-- **Local-First And Zero Telemetry**: Complete client-side ownership with no tracking bloat.
-- **High-Craft Performance**: Native platform APIs and lean web bundles built for speed.
-- **Clean Engineering Hygiene**: Automated CI, Semantic Versioning (`MAJOR.MINOR.PATCH`), reproducible builds, and strict compliance with [Policy Guidelines](../check.md) and [Workspace Templates](../template.md).
-- **Cross-Repository Collaboration**: Teammates use [GitHub Discussions](https://github.com/orgs/BigBrainDevBros/discussions) or `.github` cross-repo suggestion templates to exchange ideas across projects.

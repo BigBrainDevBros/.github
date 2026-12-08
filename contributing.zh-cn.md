@@ -20,7 +20,7 @@
 
 1. **禁止直接二进制链接**：Markdown 中不得出现 `.dmg`、`.zip`、`.exe` 等直链，安装包统一走 GitHub Releases。
 2. **三词提交格式**：严格匹配 `^[a-z]+: [a-z0-9]+ [a-z0-9]+ [a-z0-9]+$`（例如 `fix: sync mode state`）。
-3. **全小写路径**：Git 跟踪的所有文件名与目录名必须为小写（`CNAME` 与 `TornTools` 例外）。
+3. **全小写路径**：Git 跟踪的所有文件名与目录名必须为小写（`CNAME`、`AGENTS.md`、`Package.swift`、`TornTools` 与历史 `Sources/CatNest/` 例外）。
 4. **标题格式与零表情**：Markdown 标题使用规范格式，文档与模板中禁止使用 emoji。
 5. **发布审批**：未经维护者明确同意，不得私自打 tag 或发布 GitHub Release。
 
