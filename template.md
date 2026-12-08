@@ -107,7 +107,7 @@ Applies to `Homebrew-Tap` (and archived `Homebrew-BrewStore`, `Homebrew-Juicer` 
 
 ### Archetype D: Manifest V3 Browser Extensions
 
-Applies to `GeoFS_Extension` and `FMG_Free-MapGenie`.
+Applies to `GeoFS_Extension`.
 
 - Centered hero with `128x128` extension icon, `> [!CAUTION]` educational/simulator notice, feature/shortcut tables, screenshots, and reproducible build + load-unpacked instructions (`npm run build` / `yarn build`).
 
@@ -158,7 +158,7 @@ Applies to `RenYing` (Python build `python3 tools/build.py`), `FaceOff` (static 
 | **Python CLI / Packages** | `OmniSuite` | Required (`v*`) | Attach `.whl`/`.tar.gz` + `.sha256` |
 | **Homebrew Source Formula** | `Brew-Ghost` | Tag required | Release optional (tag tarball suffices) |
 | **Homebrew Tap** | `Homebrew-Tap` | None | Continuous `main` updates |
-| **Browser Extensions** | `GeoFS_Extension`, `FMG_Free-MapGenie` | Required (`v*`) | `manifest.json`, `package.json`, and tag must match |
+| **Browser Extensions** | `GeoFS_Extension` | Required (`v*`) | `manifest.json`, `package.json`, and tag must match |
 | **Userscripts** | `Lichess-AutoPlayer`, `GimSell_Gimkit-Seller` | Recommended | `@version`, `package.json`, `changelog.md` must match |
 | **Browser Games** | `RenYing`, `FaceOff`, `VANTAGE` | Optional milestones | Continuous GitHub Pages from `main`; optional offline HTML bundle |
 | **Hubs, Profiles, Org Config** | `AMFI-Disable.github.io`, `AMFI-Disable`, `BigBrainDevBros/.github` | None | Continuous `main` updates |
