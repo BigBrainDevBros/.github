@@ -9,7 +9,7 @@ This handbook defines the practical conventions, repository templates, release f
 | Topic | Standard |
 | :--- | :--- |
 | **Canonical Source** | `BigBrainDevBros/.github` (`template.md`, `check.md`) |
-| **File & Folder Names** | Lowercase with `-` or `_` (`CNAME`, `AGENTS.md`, `Package.swift`, `TornTools`, legacy `Sources/CatNest/` exempt) |
+| **File & Folder Names** | Lowercase with `-` or `_` (`CNAME`, `AGENTS.md`, `Package.swift`, `.github/CODEOWNERS`, `TornTools`, legacy `Sources/CatNest/` exempt) |
 | **Headings & Tone** | Title Case headers; zero emojis or shortcodes; plain-text status (`Yes`/`No`, `Supported`/`Unsupported`) |
 | **Commit Messages** | `type: word1 word2 word3` (`feat`, `fix`, `docs`, `ci`, `chore`, `refactor`, `test`, `perf`, `style`) |
 | **Branches** | Trunk-based `main` (`master` only in `TornTools`); PR branches `<type>/<issue>-<short-slug>` |
@@ -46,7 +46,7 @@ Keep all Git-tracked files and directories lowercase using `-` or `_` separators
 ### Explicit Naming Exceptions
 
 - **`TornTools`**: Exempt from `template.md` and `check.md`; follows upstream `Mephiles/torntools_extension` conventions (WXT + TypeScript, 4-space tabs, Oxfmt/Oxlint, uppercase `README.md` / `CONTRIBUTING.md`, atomic commits).
-- **Tool-Mandated & Legacy Files**: `CNAME` (GitHub Pages), `AGENTS.md` (agent discovery), `Package.swift` (required by SwiftPM on case-sensitive Linux/Windows CI), and legacy `Sources/CatNest/` Swift sources.
+- **Tool-Mandated & Legacy Files**: `CNAME` (GitHub Pages), `AGENTS.md` (agent discovery), `Package.swift` (required by SwiftPM on case-sensitive Linux/Windows CI), `.github/CODEOWNERS` (GitHub code ownership), and legacy `Sources/CatNest/` Swift sources.
 
 ---
 

@@ -1,0 +1,74 @@
+name: Repository Compliance
+
+on:
+  workflow_call:
+    inputs:
+      skip-commits:
+        description: Skip commit subject convention check
+        required: false
+        type: boolean
+        default: false
+      skip-markdown:
+        description: Skip Markdown prose and link checks
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  compliance:
+    name: Preflight & Compliance
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout Target Repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Checkout Canonical Compliance Checker
+        if: github.repository != 'BigBrainDevBros/.github'
+        uses: actions/checkout@v7
+        with:
+          repository: BigBrainDevBros/.github
+          path: .compliance-org
+          sparse-checkout: scripts/check-compliance.py
+          persist-credentials: false
+
+      - name: Validate Workflow YAML Files
+        run: |
+          ruby -ryaml -e '
+            Dir.glob(".github/**/*.{yml,yaml}").each do |f|
+              YAML.safe_load(File.read(f))
+              puts "Validated YAML: #{f}"
+            end
+          '
+
+      - name: Run Canonical Compliance Checks
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          SKIP_COMMITS: ${{ inputs.skip-commits == true && 'true' || 'false' }}
+          SKIP_MARKDOWN: ${{ inputs.skip-markdown == true && 'true' || 'false' }}
+        run: |
+          script_path="scripts/check-compliance.py"
+          if [ ! -f "$script_path" ] && [ -f ".compliance-org/scripts/check-compliance.py" ]; then
+            script_path=".compliance-org/scripts/check-compliance.py"
+          fi
+          args=()
+          if [ -n "$BASE_SHA" ]; then
+            args+=(--base "$BASE_SHA")
+          fi
+          if [ "$SKIP_COMMITS" = "true" ]; then
+            args+=(--skip-commits)
+          fi
+          if [ "$SKIP_MARKDOWN" = "true" ]; then
+            args+=(--skip-markdown)
+          fi
+          python3 "$script_path" "${args[@]}"

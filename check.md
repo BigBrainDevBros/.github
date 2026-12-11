@@ -61,7 +61,8 @@ In addition to GitHub's platform policies, all agents working in this project en
 
 ### 3. File And Directory Naming
 
-- All files and folders committed to Git repositories must use lowercase naming (e.g., `check.md`, `ci.yml`, `sources/models/clitoolmanager.swift`), except explicitly permitted exceptions (`CNAME`, `AGENTS.md`, SwiftPM `Package.swift`, `TornTools`, and legacy `Sources/CatNest/`).
+- All files and folders committed to Git repositories must use lowercase naming (e.g., `check.md`, `ci.yml`, `sources/models/clitoolmanager.swift`), except explicitly permitted exceptions (`CNAME`, `AGENTS.md`, SwiftPM `Package.swift`, `.github/CODEOWNERS`, `TornTools`, and legacy `Sources/CatNest/`).
+- Run `python3 scripts/check-compliance.py` (or install opt-in local hooks via `bash scripts/install-hooks.sh` from `BigBrainDevBros/.github`) to verify naming, links, emojis, and commit subjects automatically before committing or pushing.
 
 ### 4. Document Header Title Formatting And No-Emoji Policy
 
