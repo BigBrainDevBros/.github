@@ -8,6 +8,8 @@ All notable changes to BigBrainDevBros organization policies, templates, and sha
 
 ### Added
 
+- Added canonical zero-dependency compliance checker (`scripts/check-compliance.py`), reusable organization compliance workflow (`.github/workflows/compliance.yml`), and opt-in local Git hook installer (`scripts/install-hooks.sh`).
+- Added lightweight Architecture Decision Record template (`docs/adr/0000-template.md`), human-approved draft-release workflow (`.github/workflows/draft-release.yml`), `.github/CODEOWNERS`, and `docs/post-restoration-checklist.md`.
 - Featured **CatNest** in the organization profile (`profile/readme.md`, `profile/readme.zh-cn.md`) and included `BigBrainDevBros/CatNest` in the combined Star History chart.
 - Added `AGENTS.md` and expanded `.github/copilot-instructions.md` for canonical AI agent discovery.
 

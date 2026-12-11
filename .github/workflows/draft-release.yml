@@ -1,0 +1,88 @@
+name: Draft Release Helper
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: SemVer release tag (e.g. v0.8.0)
+        required: true
+        type: string
+      title:
+        description: Release title (e.g. CatNest v0.8.0 - Focus Timer)
+        required: true
+        type: string
+      artifact-glob:
+        description: Optional glob of prebuilt release artifacts to checksum and attach
+        required: false
+        type: string
+        default: ""
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: SemVer release tag (e.g. v0.8.0)
+        required: true
+        type: string
+      title:
+        description: Release title
+        required: true
+        type: string
+      artifact-glob:
+        description: Optional glob of release artifacts
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  draft-release:
+    name: Validate And Create Draft Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Validate SemVer Tag Format
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-z0-9]+(\.[0-9]+)?)?$ ]]; then
+            echo "Invalid SemVer tag: $TAG (expected vX.Y.Z)" >&2
+            exit 1
+          fi
+
+      - name: Generate SHA-256 Checksums
+        if: inputs.artifact-glob != ''
+        env:
+          ARTIFACT_GLOB: ${{ inputs.artifact-glob }}
+        run: |
+          shopt -s nullglob
+          files=($ARTIFACT_GLOB)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No artifacts matched: $ARTIFACT_GLOB" >&2
+            exit 1
+          fi
+          sha256sum "${files[@]}" > sha256sums.txt
+          cat sha256sums.txt
+
+      - name: Create Draft GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          TITLE: ${{ inputs.title }}
+          ARTIFACT_GLOB: ${{ inputs.artifact-glob }}
+        run: |
+          shopt -s nullglob
+          assets=()
+          if [ -n "$ARTIFACT_GLOB" ]; then
+            assets=($ARTIFACT_GLOB sha256sums.txt)
+          fi
+          gh release create "$TAG" "${assets[@]}" \
+            --draft \
+            --title "$TITLE" \
+            --generate-notes
+          echo "Draft release created for $TAG. Review and publish manually on GitHub."
