@@ -165,6 +165,22 @@ def check_commits(base_ref: str) -> list[str]:
     return problems
 
 
+def load_ignore_prefixes() -> tuple[str, ...]:
+    ignore_file = Path(".complianceignore")
+    if not ignore_file.is_file():
+        return ()
+    prefixes: list[str] = []
+    for raw_line in ignore_file.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if line and not line.startswith("#"):
+            prefixes.append(line.lstrip("./"))
+    return tuple(prefixes)
+
+
+def is_ignored(path: str, ignore_prefixes: tuple[str, ...]) -> bool:
+    return any(path == p.rstrip("/") or path.startswith(p) for p in ignore_prefixes)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check BigBrainDevBros repository compliance.")
     parser.add_argument("--base", default="", help="Base commit SHA/ref for commit message checks.")
@@ -175,6 +191,7 @@ def main() -> int:
     repo_root = os.fsdecode(git("rev-parse", "--show-toplevel").rstrip(b"\n"))
     os.chdir(repo_root)
 
+    ignore_prefixes = load_ignore_prefixes()
     entries = git("ls-files", "-z").split(b"\0")
     tracked = [os.fsdecode(e) for e in entries if e]
     known_paths = set(tracked)
@@ -185,6 +202,8 @@ def main() -> int:
     folded: dict[str, list[str]] = {}
     for path in tracked:
         folded.setdefault(path.casefold(), []).append(path)
+        if is_ignored(path, ignore_prefixes):
+            continue
         if not is_uppercase_exempt(path) and re.search(r"[A-Z]", path):
             problems.append(f"{path}: tracked path must be lowercase")
 
@@ -194,6 +213,8 @@ def main() -> int:
 
     if not args.skip_markdown:
         for path in sorted(tracked):
+            if is_ignored(path, ignore_prefixes):
+                continue
             if path.lower().endswith(".md") and Path(path).is_file() and not Path(path).is_symlink():
                 problems.extend(check_markdown(path, known_paths))
         problems.extend(check_bilingual_links())
