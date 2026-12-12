@@ -1,16 +1,18 @@
 # Post-Restoration GitHub Action Checklist
 
-This checklist tracks remote-only GitHub operations deferred while the account suspension is active. All local code, workflows, `AGENTS.md`, `CODEOWNERS`, ADR templates, and compliance guardrails are already committed locally and verified.
+## 1. Synchronise Verified Commits
 
-## 1. Push Verified Local Commits
+- [ ] Reconcile the desktop and OneDrive workspaces. Check the active-device marker and compare branch tips and working trees before importing or exporting.
+- [ ] Fetch each remote and compare the upstream branch with the local branch before pushing. Review each outgoing commit and resolve any divergence with the repository maintainer.
+- [ ] Push BigBrainDevBros/.github first and verify its shared workflows. Then synchronise the reviewed project commits for CatNest, FaceOff, RenYing, and VANTAGE.
+- [ ] Review the AMFI-Disable projects with local commits, including Brew-Ghost, BrewStore, GeoFS_Extension, GimSell_Gimkit-Seller, HiMCM-2026_HEGA, Juicer, Lichess-AutoPlayer, OmniSuite, and PathDeck. Verify Pages and existing release endpoints after pushing.
+- [ ] Review personal fork changes against upstream conventions. TornTools tracks `master`.
+- [ ] Verify current release targets before synchronising Homebrew-Tap. Handle release publication through the separate approval gate.
+- [ ] Verify the FaceOff successor URL before synchronising the DustIII and archived tap notices. Confirm archived repository write access if those notices need to be published remotely.
+- [ ] Publish the AMFI-Disable profile and AMFI World hub after their project links resolve. Check the four district URLs, project metadata, social preview, keyboard navigation, and return links.
+- [ ] Refresh the dated Star History totals after the GitHub API is available. Verify both profile languages, live Pages, and distribution links.
 
-Once GitHub access is restored, review `git status` and `git log --oneline -n 5` in each repository and push `main`:
-
-- [ ] `BigBrainDevBros/.github` (`compliance.yml`, `check-compliance.py`, `install-hooks.sh`, `draft-release.yml`, `docs/adr/0000-template.md`, `.github/CODEOWNERS`)
-- [ ] `BigBrainDevBros/VANTAGE` (`scripts/smoke-test.mjs`, `.github/workflows/ci.yml`, `AGENTS.md`, `.github/CODEOWNERS`)
-- [ ] `BigBrainDevBros/FaceOff` (`AGENTS.md`, `.github/workflows/ci.yml` naming exemption, `readme.zh-cn.md` V10.1 badge fix, `.github/CODEOWNERS`)
-- [ ] `BigBrainDevBros/RenYing` (`.github/workflows/ci.yml` naming exemption, `.github/CODEOWNERS`, plus any pending gameplay commits)
-- [ ] `BigBrainDevBros/CatNest` (`AGENTS.md`, `.github/CODEOWNERS`)
+Before synchronising, complete a browser layout pass at mobile, desktop, and Studio Display widths, and run the full Lichess-AutoPlayer website build with `chess.js` available. The AMFI World rollout passed the simulated navigation checks and landing-page build. RenYing’s anti-cheat suite has an existing duplicate-report failure reproduced on its pre-rollout revision. Track that failure independently of the navigation changes.
 
 ## 2. Organization-Level GitHub Project
 
