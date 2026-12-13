@@ -105,6 +105,19 @@ Before saving, committing, or pushing changes, every agent must verify:
 
 ---
 
+## Engineering Standards Pilot
+
+Phase 2 applies these checks to CatNest, GeoFS_Extension, and RenYing. The existing project tests and release controls still apply.
+
+- **Change Scope**: Review the staged diff and generated outputs. Use the project's locked dependency install, tests, and reproducibility checks. Keep generated changes with the source that produced them.
+- **Workflow Access**: Use explicit read-only workflow defaults. Put write grants on the specific publish or deployment job. Disable checkout credential persistence, except in a trusted job that explicitly needs Git credentials to push. Keep pull-request jobs read-only.
+- **Workflow Dependencies**: Pin third-party actions in write jobs to verified full upstream commit SHAs. Review remaining floating dependencies during the pilot before expanding the rule.
+- **Credential Screening**: Screen changed lines with the redacting pilot checker and review credentials, personal identifiers, and packaged outputs in context. The checker covers common credential formats. It complements secret scanning and review.
+- **Local Verification**: From the workspace root, run `ruby .github/scripts/check-pilot.rb <repository>` after staging, and `actionlint` from the project root when workflow files change. Use `--base <ref>` to screen a committed range ending at HEAD. Each project retains its existing GitHub CI entry points.
+- **Release Evidence**: Record the tested revision, checks, caveats, and recovery point. Verify hosted permissions, artifact handoff, and deployment after GitHub access returns and a maintainer authorizes publishing.
+
+---
+
 # GitHub Terms of Service
 
 <!-- markdownlint-disable search-replace -->

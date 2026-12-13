@@ -215,3 +215,21 @@ Applies to `RenYing` (Python build `python3 tools/build.py`), `FaceOff` (static 
 - `BigBrainDevBros/.github` (`template.md` and `check.md`) is the canonical source of truth, mirrored to workspace root.
 - `.github/copilot-instructions.md` and `AGENTS.md` point AI agents (Copilot, Claude, Codex, Antigravity) to these canonical files.
 - Repository-local `AGENTS.md` files may add stack-specific build/test commands, but never weaken `check.md` safety or compliance rules.
+
+
+## 9. Source Organisation And Comments
+
+Put entry points, data access, and domain logic in modules with clear responsibilities. Keep names and directory structure appropriate to the language and toolchain. Move or extract code when it has a clear owner or more than one genuine caller. Keep mechanical moves separate from changes to behaviour.
+
+Use a short file note when it explains the module's purpose, an invariant, or a boundary a reader might miss. Group imports, types, public entry points, and implementation where that order helps readers. Use section markers for distinct responsibilities in a long file. Keep existing license and generated-file notices.
+
+| Language | Use When Helpful |
+| :--- | :--- |
+| Swift | DocC for contracts and `// MARK: - Section` for major responsibilities |
+| TypeScript and JavaScript | TSDoc or JSDoc for contracts, side effects, and trust boundaries |
+| Python | Module and public API docstrings for assumptions, inputs, and returned values |
+| Shell | A short note on purpose, prerequisites, and external side effects |
+| SQL | Migration intent, invariants, compatibility, and recovery |
+| HTML and CSS | Landmarks, design token groups, and major layout sections |
+
+For each change, record the commands run, known failures, and any rollback or recovery step the next maintainer will need. Keep validation close to the code that owns the behaviour. See [Policy And Pre-Flight](check.md) for the pilot checks.
