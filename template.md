@@ -217,19 +217,35 @@ Applies to `RenYing` (Python build `python3 tools/build.py`), `FaceOff` (static 
 - Repository-local `AGENTS.md` files may add stack-specific build/test commands, but never weaken `check.md` safety or compliance rules.
 
 
-## 9. Source Organisation And Comments
+## 9. Source Organisation And Unified Commenting Standards
 
 Put entry points, data access, and domain logic in modules with clear responsibilities. Keep names and directory structure appropriate to the language and toolchain. Move or extract code when it has a clear owner or more than one genuine caller. Keep mechanical moves separate from changes to behaviour.
 
-Use a short file note when it explains the module's purpose, an invariant, or a boundary a reader might miss. Group imports, types, public entry points, and implementation where that order helps readers. Use section markers for distinct responsibilities in a long file. Keep existing license and generated-file notices.
+### Core Principles
 
-| Language | Use When Helpful |
-| :--- | :--- |
-| Swift | DocC for contracts and `// MARK: - Section` for major responsibilities |
-| TypeScript and JavaScript | TSDoc or JSDoc for contracts, side effects, and trust boundaries |
-| Python | Module and public API docstrings for assumptions, inputs, and returned values |
-| Shell | A short note on purpose, prerequisites, and external side effects |
-| SQL | Migration intent, invariants, compatibility, and recovery |
-| HTML and CSS | Landmarks, design token groups, and major layout sections |
+- **Explain Purpose, Not Syntax**: Comments explain *why* a section exists, its responsibilities, invariants, side effects, or non-obvious trade-offs — never restate what the code literally does.
+- **Zero Noise**: Remove dead, commented-out code, stale TODOs, AI-generated filler narration, and redundant line-by-line comments.
+- **File-Level Header**: Every non-trivial source file begins with a concise module header stating its purpose and boundary.
+- **Section Dividers**: Group related imports, types/constants, public entry points, and internal helpers with consistent section headers in files longer than ~80 lines.
+- **Preserved Directives (Never Strip)**: Always keep shebangs (`#!/usr/bin/env ...`), userscript metadata blocks (`// ==UserScript==` ... `// ==/UserScript==`), SwiftPM manifests (`// swift-tools-version:`), compiler/linter pragmas (`@ts-expect-error`, `@ts-ignore`, `eslint-disable`, `noqa`, `type: ignore`, `swiftlint:disable`, `rubocop:disable`), license/copyright notices, and third-party/vendored source headers.
+
+### Language-Specific Commenting Formats
+
+| Language | File Header | Section Divider | Public API / Symbol Doc | Inline Note |
+| :--- | :--- | :--- | :--- | :--- |
+| **TypeScript / JavaScript** (`.ts`, `.tsx`, `.js`, `.jsx`, `.mjs`) | `/** @module <name> — <one-line purpose> */` | `// --- <Section Title> ---` | TSDoc / JSDoc `/** ... */` with `@param` / `@returns` when non-obvious | `// <concise why>` |
+| **Swift** (`.swift`) | `// <FileName> — <one-line purpose>` | `// MARK: - <Section Title>` | DocC `/// <summary>` on public types, methods, and protocols | `// <concise why>` |
+| **Python** (`.py`) | Module docstring `"""<One-line purpose>."""` | `# --- <Section Title> ---` | Google-style docstring (`Args:`, `Returns:`, `Raises:`) on public APIs | `# <concise why>` |
+| **C / C++** (`.c`, `.cpp`, `.h`, `.hpp`) | `/** @file <name> — <one-line purpose> */` | `// --- <Section Title> ---` | Doxygen `/** ... */` on exported functions and structs | `// <concise why>` |
+| **Shell** (`.sh`, extensionless) | `# <script> — <purpose, prerequisites, side effects>` (below `#!`) | `# --- <Section Title> ---` | `# <func>: <purpose and inputs>` directly above function | `# <concise why>` |
+| **Ruby / Homebrew** (`.rb`) | `# <formula/cask> — <one-line purpose>` | `# --- <Section Title> ---` | YARD-style `# <summary>` above custom helpers | `# <concise why>` |
+| **SQL** (`.sql`) | `-- <migration/query> — <intent and invariants>` | `-- --- <Section Title> ---` | `-- <summary>` above views, functions, and DDL blocks | `-- <concise why>` |
+| **HTML** (`.html`) | `<!-- <page/component> — <one-line purpose> -->` | `<!-- <Section Title> -->` | Landmark comments on major regions only | `<!-- <concise why> -->` |
+| **CSS** (`.css`) | `/* <stylesheet> — <one-line purpose> */` | `/* --- <Section Title> --- */` | Group comments on token sets and layout systems | `/* <concise why> */` |
+
+### Exemptions
+
+- **Upstream Forks & Archived Repos**: `TornTools`, `GeoFS_LiverySelector`, `Homebrew-BrewStore`, and `Homebrew-Juicer` are exempt from workspace-wide comment rewrites.
+- **Vendored / Third-Party Code**: Never strip or rewrite comments inside vendored engines or libraries (for example, Stockfish C/C++ sources in `Lichess-AutoPlayer`) or generated output directories (`dist/`, `build/`, `userscripts/`).
 
 For each change, record the commands run, known failures, and any rollback or recovery step the next maintainer will need. Keep validation close to the code that owns the behaviour. See [Policy And Pre-Flight](check.md) for the pilot checks.
